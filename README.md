@@ -130,3 +130,49 @@ Possible improvements include:
 ## Disclaimer
 
 This project is an academic/research prototype for image classification and is not intended to provide clinical diagnosis or replace professional medical evaluation.
+## Results
+
+The final fine-tuned model was evaluated on 4,000 test images.
+
+| Metric | Score |
+|---|---:|
+| Test Accuracy | 75.67% |
+| Precision | 87.49% |
+| Recall | 59.69% |
+| Tumor F1-Score | 71% |
+| ROC-AUC | 0.8688 |
+| Test Loss | 0.6288 |
+
+### Classification Report
+
+| Class | Precision | Recall | F1-Score |
+|---|---:|---:|---:|
+| Normal | 0.70 | 0.92 | 0.79 |
+| Tumor | 0.87 | 0.60 | 0.71 |
+
+### Confusion Matrix
+
+```text
+                 Predicted
+               Normal  Tumor
+Actual Normal   1838    170
+       Tumor     803   1189
+```
+
+The model achieved a test accuracy of 75.67% and a ROC-AUC of 0.8688. The tumor precision was 87.49%, while tumor recall was 59.69%.
+
+The relatively high precision indicates that most images predicted as tumor were actually tumor cases. However, the lower recall indicates that the model missed some actual tumor cases.
+
+### Transfer Learning vs Fine-Tuning
+
+Before fine-tuning:
+
+- Test Accuracy: 80.37%
+- ROC-AUC: 0.8848
+
+After fine-tuning:
+
+- Test Accuracy: 75.67%
+- ROC-AUC: 0.8688
+
+In this experiment, fine-tuning decreased the test performance. Further experiments with the number of unfrozen layers, learning rate, and fine-tuning strategy could potentially improve the model.
