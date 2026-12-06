@@ -1,0 +1,7 @@
+tensorflow
+matplotlib
+numpy
+seaborn
+datasets
+huggingface_hub
+scikit-learn
